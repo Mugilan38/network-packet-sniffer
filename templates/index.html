@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberGuard Real-time Packet Sniffer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="glow-bg"></div>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <span class="neon-text">CyberGuard</span> <span class="subtitle">by Python Scapy</span>
+            </div>
+            <div class="status-indicator">
+                <div class="pulse"></div>
+                <span>Live Sniffing</span>
+            </div>
+        </header>
+
+        <div class="dashboard-stats">
+            <div class="stat-card">
+                <h3>Total Captured</h3>
+                <div class="stat-value neon-blue" id="total-packets">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>TCP Traffic</h3>
+                <div class="stat-value neon-green" id="tcp-packets">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>UDP Traffic</h3>
+                <div class="stat-value neon-purple" id="udp-packets">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Unique IPs</h3>
+                <div class="stat-value neon-orange" id="unique-ips">0</div>
+            </div>
+        </div>
+
+        <div class="table-container glass-panel">
+            <div class="table-header">
+                <h2>Network Traffic Stream</h2>
+                <div class="filter-controls">
+                    <select id="protocol-filter" class="neon-select">
+                        <option value="ALL">All Protocols</option>
+                        <option value="TCP">TCP Only</option>
+                        <option value="UDP">UDP Only</option>
+                        <option value="ICMP">ICMP Only</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+            </div>
+            <div class="table-wrapper">
+                <table id="packet-table">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Protocol</th>
+                            <th>Source IP</th>
+                            <th>Src Port</th>
+                            <th>Destination IP</th>
+                            <th>Dst Port</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody id="packet-body">
+                        <!-- Packets go here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
